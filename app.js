@@ -11,6 +11,11 @@ function switchTab(i) {
   pages.forEach((page,j) => page.hidden = i !== j)
   if (!i) map?.invalidateSize()
   if (i === 2) analytics()
+  if (i === 4 && performance.memory) {
+    const mb = performance.memory.usedJSHeapSize / 1048576
+    $("heap").textContent = "Estimated JavaScript heap when opened: " + mb.toFixed(1) +
+      " MiB. This excludes other browser memory. In Chrome press Shift + Esc for the tab’s memory footprint."
+  }
 }
 tabs.forEach((tab,i) => tab.onclick = () => switchTab(i))
 switchTab(0)
@@ -101,7 +106,7 @@ $("download").onclick = () => {
   const file = new Blob([encodeBook(book)],{type:"text/markdown"})
   const a = document.createElement("a")
   a.href = URL.createObjectURL(file)
-  a.download = "Eye.Cee.Us-"+new Date().toISOString().slice(0,10)+".md"
+  a.download = "Eye-of-Sov-"+new Date().toISOString().slice(0,10)+".md"
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
@@ -212,12 +217,14 @@ function drawMap() {
   }
   $("reset").onclick()
 }
+let lastCheck = 0
 async function refresh() {
   if ($("refresh").disabled) return
   $("refresh").disabled = true
   try {
     const data = await (await fetch("/news")).json()
     if (!data.items?.length) throw Error("Feeds unavailable")
+    lastCheck = Date.now()
     articles = data.items
     $("health").textContent = "Fetched "+new Date(data.updated).toLocaleString()+
       (data.offline.length ? " · Offline: "+data.offline.join(", ") : " · 4 feeds")
@@ -234,3 +241,7 @@ async function refresh() {
 $("refresh").onclick = refresh
 refresh()
 setInterval(()=>{if (!document.hidden) refresh()},600000)
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && Date.now() - lastCheck >= 600000) refresh()
+})

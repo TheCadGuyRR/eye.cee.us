@@ -1,25 +1,27 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eye.Cee.Us • Global intelligence</title>
+<title>Eye of Sov • Global intelligence</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script defer src="app.js"></script></head>
 <body>
-<header><strong>◉ EYE.CEE.US</strong><nav>
+<header><strong>◉ Eye of Sov</strong><nav>
 <button>Dashboard</button><button>Research Notebook</button><button>Deep Analytics</button><button>Import/Export Dashboard</button>
-</nav><time id="clock"></time></header>
+<button>Tutorial</button></nav><time id="clock"></time></header>
 <main>
 <section id="dashboard">
 <article id="geo"><h2>Global activity <button id="reset">Reset view</button></h2>
 <div id="map"></div><footer id="legend">Markers show country mentions in headlines</footer></article>
 <article id="wire"><h2>World News <button id="refresh">Refresh</button></h2>
 <footer id="health">Connecting to publishers…</footer><div id="stories"></div></article>
-<article><h2>Soverus <small>Daily brief</small></h2><div class="pad">
+<article><h2>SOV SEARCH <small>Daily brief</small></h2><div class="pad">
 <input type="search" id="query" placeholder="Search headlines or enter a ticker" aria-label="Search briefing">
 <div id="brief"></div></div></article>
 <article><h2>Live streams</h2><div class="pad channels">
+<a href="https://www.youtube.com/watch?v=GotlA1KKWoo">YouTube · Feed 1 ↗</a>
+<a href="https://www.youtube.com/watch?v=QB5BNdBFujE">YouTube · Feed 2 ↗</a>
 <a href="https://www.aljazeera.com/live/">Al Jazeera English ↗</a>
 <a href="https://www.france24.com/en/live">France 24 ↗</a>
 <a href="https://news.sky.com/watch-live">Sky News ↗</a>
@@ -41,4 +43,15 @@
 <button id="download">Download notebook (.md)</button>
 <h2>Import Markdown</h2><input id="upload" type="file" accept=".md,.markdown,text/markdown" multiple>
 <p id="report"></p><p>Exact duplicates are skipped. Edited versions are added as separate entries.</p></section>
-</main></body></html>
+<section class="page"><h1>Using Eye of Sov</h1>
+<h2>Start your session</h2>
+<p>Open the eye.cee.us Codespace. If the preview is offline, run <code>python3 server.py</code> in the repository terminal and open port 8000 in Ports. Keep the server running while you work. Stop the Codespace when finished to save compute hours. Storage continues to accrue while stopped.</p>
+<h2>Read the dashboard</h2>
+<p>News runs without imports. The visible tab checks every ten minutes and checks overdue feeds when you return. Refresh reads the server’s ten-minute cache. Fetched shows the retrieval time. Each story has its own publication time.</p>
+<p>Choose a gold dot to filter by country mentions in headlines. Markers use approximate country centers. Reset view restores all stories. SOV SEARCH scans titles and matches supported tickers such as RTX to sector keywords. Streams open in separate tabs.</p>
+<h2>Track a thesis</h2>
+<p>Click + Notebook under a headline to copy its source. Enter a ticker, choose Open thesis, write what would change your mind and save. In Deep Analytics select a thesis to revise it. Mark it Supported, Challenged or Closed after checking the evidence. Event matches are keyword suggestions.</p>
+<h2>Back up and restore</h2>
+<p>Entries live in this browser profile at this preview address. Before switching browsers, clearing site data or replacing a Codespace, use Import/Export Dashboard → Download notebook. Keep the .md file. Select it on the same tab to restore entries. An ordinary Markdown file becomes one note. Existing Eye.Cee.Us backups work too.</p>
+<h2>Memory</h2><p id="heap">Browser memory estimate unavailable. In Chrome press Shift + Esc and check the Eye of Sov tab’s memory footprint.</p>
+</section></main></body></html>
