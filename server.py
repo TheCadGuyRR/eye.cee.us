@@ -72,4 +72,18 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    ThreadingHTTPServer(("", 8000), Handler).serve_forever()
+    import os
+    import webbrowser
+
+    os.chdir(Path(__file__).resolve().parent)
+    local = not os.environ.get("CODESPACES")
+    host = "127.0.0.1" if local else ""
+    with ThreadingHTTPServer((host, 8000), Handler) as server:
+        if local:
+            print("Eye of Sov is running at http://127.0.0.1:8000")
+            print("Keep this window open. Press Ctrl+C to stop.")
+            webbrowser.open("http://127.0.0.1:8000")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
