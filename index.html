@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eye.Cee.Us • Global intelligence</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="app.js"></script></head>
+<body>
+<header><strong>◉ EYE.CEE.US</strong><nav>
+<button>Dashboard</button><button>Research Notebook</button><button>Deep Analytics</button><button>Import/Export Dashboard</button>
+</nav><time id="clock"></time></header>
+<main>
+<section id="dashboard">
+<article id="geo"><h2>Global activity <button id="reset">Reset view</button></h2>
+<div id="map"></div><footer id="legend">Markers show country mentions in headlines</footer></article>
+<article id="wire"><h2>World News <button id="refresh">Refresh</button></h2>
+<footer id="health">Connecting to publishers…</footer><div id="stories"></div></article>
+<article><h2>Soverus <small>Daily brief</small></h2><div class="pad">
+<input type="search" id="query" placeholder="Search headlines or enter a ticker" aria-label="Search briefing">
+<div id="brief"></div></div></article>
+<article><h2>Live streams</h2><div class="pad channels">
+<a href="https://www.aljazeera.com/live/">Al Jazeera English ↗</a>
+<a href="https://www.france24.com/en/live">France 24 ↗</a>
+<a href="https://news.sky.com/watch-live">Sky News ↗</a>
+<a href="https://www.dw.com/en/live-tv/s-100825">DW News ↗</a>
+</div></article>
+</section>
+<section class="page"><h1>Research Notebook</h1>
+<p>Markdown notes and theses are saved in this browser. Export before switching devices or Codespaces.</p>
+<div class="split"><div><button id="fresh">＋ New entry</button><div id="entries"></div></div>
+<form id="editor"><input id="title" required placeholder="Entry title" aria-label="Title">
+<input id="ticker" placeholder="Ticker, e.g. RTX" aria-label="Ticker"><select id="state" aria-label="Entry type">
+<option>Note</option><option>Open thesis</option><option>Supported</option><option>Challenged</option><option>Closed</option></select>
+<textarea required id="notes" placeholder="Write a thesis, supporting evidence, risks and sources…" aria-label="Markdown"></textarea>
+<button>Save entry</button> <span id="saved"></span></form></div></section>
+<section class="page"><h1>Deep Analytics</h1><h2>Thesis tracker</h2><div id="tracker"></div>
+<h2>Event to equity</h2><p>Keyword matches flag research questions. Open the source before updating a thesis.</p><div id="signals"></div></section>
+<section class="page"><h1>Import/Export Dashboard</h1>
+<p>Export your notebook as a readable Markdown file. Import it later to restore titles, tickers, statuses and notes. Other Markdown files become individual notes.</p>
+<button id="download">Download notebook (.md)</button>
+<h2>Import Markdown</h2><input id="upload" type="file" accept=".md,.markdown,text/markdown" multiple>
+<p id="report"></p><p>Exact duplicates are skipped. Edited versions are added as separate entries.</p></section>
+</main></body></html>
